@@ -1,0 +1,35 @@
+<unit-test>
+    <artifacts>
+        <test-artifact>
+            <artifact>src/main/wso2mi/artifacts/apis/CalculatorAPI.xml</artifact>
+        </test-artifact>
+        <supportive-artifacts>
+        </supportive-artifacts>
+        <registry-resources>
+        </registry-resources>
+        <connector-resources>
+        </connector-resources>
+    </artifacts>
+    <test-cases>
+        <test-case name="TestAdd">
+            <input>
+                <request-path>/add</request-path>
+                <request-method>POST</request-method>
+                <request-protocol>http</request-protocol>
+                <payload><![CDATA[{
+  "number1": 10,
+  "number2": 5
+}]]></payload>
+            </input>
+            <assertions>
+                <assertEquals>
+                    <actual>$body</actual>
+                    <expected><![CDATA[{"operation":"addition","result":15}]]></expected>
+                    <message>payload assertion failed</message>
+                </assertEquals>
+            </assertions>
+        </test-case>
+    </test-cases>
+    <mock-services>
+    </mock-services>
+</unit-test>

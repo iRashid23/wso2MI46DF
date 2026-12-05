@@ -1,0 +1,67 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse"
+     name="CalculatorAPI"
+     context="/calculator">
+
+    <!-- ADDITION RESOURCE -->
+    <resource methods="POST" uri-template="/add">
+        <inSequence>
+
+            <script language="js"><![CDATA[
+                var payload = mc.getPayloadJSON();
+
+                var number1 = Number(payload.number1);
+                var number2 = Number(payload.number2);
+
+                if (isNaN(number1) || isNaN(number2)) {
+                    throw new Error("Invalid numeric input");
+                }
+
+                var result = number1 + number2;
+
+                mc.setPayloadJSON({
+                    operation: "addition",
+                    result: result
+                });
+            ]]></script>
+
+            <property name="messageType"
+                      value="application/json"
+                      scope="axis2"/>
+
+            <respond/>
+        </inSequence>
+    </resource>
+
+    <!-- MULTIPLICATION RESOURCE -->
+    <resource methods="POST" uri-template="/multiply">
+        <inSequence>
+
+            <script language="js"><![CDATA[
+                var payload = mc.getPayloadJSON();
+
+                var number1 = Number(payload.number1);
+                var number2 = Number(payload.number2);
+
+                if (isNaN(number1) || isNaN(number2)) {
+                    throw new Error("Invalid numeric input");
+                }
+
+                var result = number1 * number2;
+
+                mc.setPayloadJSON({
+                    operation: "multiplication",
+                    result: result
+                });
+            ]]></script>
+
+            <property name="messageType"
+                      value="application/json"
+                      scope="axis2"/>
+
+            <respond/>
+        </inSequence>
+    </resource>
+
+</api>
