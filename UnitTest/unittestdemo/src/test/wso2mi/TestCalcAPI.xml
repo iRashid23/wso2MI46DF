@@ -20,6 +20,11 @@
   "number1": 10,
   "number2": 5
 }]]></payload>
+ <properties>
+                    <property name="Content-Type"
+                              scope="transport"
+                              value="application/json"/>
+                </properties>
             </input>
             <assertions>
                 <assertEquals>

@@ -1,5 +1,4 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
 <api xmlns="http://ws.apache.org/ns/synapse"
      name="CalculatorAPI"
      context="/calculator">
@@ -29,7 +28,7 @@
             <property name="messageType"
                       value="application/json"
                       scope="axis2"/>
-
+            <log level="full"/>
             <respond/>
         </inSequence>
     </resource>
